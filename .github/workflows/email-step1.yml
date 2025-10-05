@@ -1,0 +1,32 @@
+# create project (or cd into your existing repo)
+mkdir my-repo && cd my-repo
+git init
+git branch -M main
+echo "# my-repo" > README.md
+
+# create workflow file
+mkdir -p .github/workflows
+cat > .github/workflows/email-step.yml <<'YAML'
+name: Email-step workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: '23f2004572@ds.study.iitm.ac.in'
+        run: |
+          echo "Hello, world!"
+          echo "This step's name contains the requested email-like string."
+YAML
+
+git add .
+git commit -m "Add GitHub Action workflow with email-step"
+git remote add origin git@github.com:RV-NewCodes/vercel-latency-api.git  # or https URL
+git push -u origin main
