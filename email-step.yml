@@ -1,0 +1,17 @@
+name: Email-step workflow
+
+on:
+  push:      # triggers on every push to the default branch
+  workflow_dispatch: # also allows manual triggering from the Actions UI
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: '23f2004572@ds.study.iitm.ac.in'
+        run: |
+          echo "Hello, world!"
+          echo "This step's name contains the requested email-like string."
